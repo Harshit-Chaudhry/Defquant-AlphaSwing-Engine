@@ -1,0 +1,11 @@
+numpy
+pandas
+plotly.express
+scikit-learn
+scipy
+matplotlib
+seaborn
+statsmodels
+beautifulsoup4
+requests
+ipykernel
