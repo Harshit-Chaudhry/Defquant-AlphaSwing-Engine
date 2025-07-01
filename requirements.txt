@@ -9,3 +9,4 @@ statsmodels
 beautifulsoup4
 requests
 ipykernel
+python-dotenv

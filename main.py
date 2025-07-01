@@ -7,6 +7,8 @@ from datetime import datetime
 from src.scraping.scraper import MomentumScraper
 from src.scoring.scorer import ScoringModel
 from src.portfolio_sim.simulator import PortfolioSimulator
+from src.notify.telegram_bot import TelegramNotifier
+
 
 # ====== CONFIG ======
 DATE_STR = datetime.now().strftime("%Y%m%d")
@@ -48,6 +50,9 @@ def run_simulation(scored_df):
     return portfolio_df
 
 
+
+
+
 def main():
     try:
         run_scraping()
@@ -56,6 +61,9 @@ def main():
 
         print("[INFO] Today's Simulated Portfolio:")
         print(portfolio_df[['date', 'symbol', 'qty', 'price', 'total_cost', 'score']])
+
+        notifier = TelegramNotifier()
+        notifier.send_portfolio_update("data/portfolio_simulation.csv")
     except FileNotFoundError as e:
         print(f"[ERROR] File not found: {e}")
     except KeyError as e:
