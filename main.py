@@ -14,7 +14,7 @@ from src.notify.telegram_bot import TelegramNotifier
 DATE_STR = datetime.now().strftime("%Y%m%d")
 RAW_INPUT = f"data/interim/up_on_price_{DATE_STR}.csv"
 SCORED_OUTPUT = "data/scored_stocks.csv"
-PORTFOLIO_OUTPUT = "data/portfolio_simulation.csv"
+PORTFOLIO_OUTPUT = f"data/portfolio_simulation_{DATE_STR}.csv"
 CAPITAL_PER_DAY = 5000
 TOP_N = 5
 
@@ -41,10 +41,7 @@ def run_simulation(scored_df):
     simulator = PortfolioSimulator(scored_df, capital_per_day=CAPITAL_PER_DAY, top_n=TOP_N)
     portfolio_df = simulator.simulate()
 
-    if os.path.exists(PORTFOLIO_OUTPUT):
-        portfolio_df.to_csv(PORTFOLIO_OUTPUT, mode='a', index=False, header=False)
-    else:
-        portfolio_df.to_csv(PORTFOLIO_OUTPUT, index=False)
+    portfolio_df.to_csv(PORTFOLIO_OUTPUT, index=False)
 
     print(f"[INFO] Simulation saved to: {PORTFOLIO_OUTPUT}")
     return portfolio_df
@@ -63,7 +60,7 @@ def main():
         print(portfolio_df[['date', 'symbol', 'qty', 'price', 'total_cost', 'score']])
 
         notifier = TelegramNotifier()
-        notifier.send_portfolio_update("data/portfolio_simulation.csv")
+        notifier.send_portfolio_update(PORTFOLIO_OUTPUT)
     except FileNotFoundError as e:
         print(f"[ERROR] File not found: {e}")
     except KeyError as e:

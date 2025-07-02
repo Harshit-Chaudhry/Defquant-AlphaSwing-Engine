@@ -1,5 +1,4 @@
-# src/notify/telegram_bot.py
-
+from datetime import datetime
 import os
 import requests
 import pandas as pd
@@ -11,7 +10,7 @@ load_dotenv()
 class TelegramNotifier:
     def __init__(self):
         self.bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
-        self.chat_id = int(os.getenv("TELEGRAM_CHAT_ID"))  # ensure it's an integer
+        self.chat_id = int(os.getenv("TELEGRAM_CHAT_ID"))
         self.base_url = f"https://api.telegram.org/bot{self.bot_token}/sendMessage"
 
     def send_portfolio_update(self, csv_path: str):
@@ -21,12 +20,20 @@ class TelegramNotifier:
             print(f"[ERROR] Failed to load portfolio CSV: {e}")
             return
 
+        # ✅ Filter for today's date
+        today_str = datetime.now().strftime("%Y-%m-%d")
+        today_df = df[df["date"] == today_str]
+
+        if today_df.empty:
+            print(f"[INFO] No portfolio picks for today ({today_str}).")
+            return
+
         message = "*📊 AlphaSwing Portfolio Picks for Today:*\n\n"
 
-        for _, row in df.iterrows():
+        for _, row in today_df.iterrows():
             message += (
-                f"📅 {row['date']} | 💼 {row['symbol']} ({row['coName']})\n"
-                f"Qty: {row['qty']} @ ₹{row['price']:.2f} → Invested: ₹{row['total_invested']:.2f}\n\n"
+                f" {row['date']} |  {row['symbol']} ({row['coName']})\n"
+                f"Qty: {row['qty']} @ {row['price']:.2f} → Invested: {row['total_invested']:.2f}\n\n"
             )
 
         payload = {
