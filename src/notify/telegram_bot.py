@@ -28,7 +28,7 @@ class TelegramNotifier:
             print(f"[INFO] No portfolio picks for today ({today_str}).")
             return
 
-        message = "*📊 AlphaSwing Portfolio Picks for Today:*\n\n"
+        message = "*📊 AlphaSwing Portfolio Picks for Tommorrow:*\n\n"
 
         for _, row in today_df.iterrows():
             message += (
