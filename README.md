@@ -1,1 +1,0 @@
-# Defquant-AlphaSwing-Engine
